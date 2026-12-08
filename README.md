@@ -303,6 +303,24 @@ docker compose exec backend flask create-admin
 # Health:  http://localhost:5000/health
 ```
 
+### macOS (native, no Docker)
+
+```bash
+./scripts/setup_mac.sh              # Homebrew Postgres 16 + Redis + Python 3.12, DBs, secrets, venv, migrations
+./scripts/run_mac.sh create-admin   # first admin account (once)
+./scripts/run_mac.sh                # http://localhost:5001/login
+./scripts/run_mac.sh test           # test suite against the local test DB
+```
+
+The setup script runs Postgres and Redis as Homebrew background services
+and writes `backend/.env` (git-ignored) with random secrets. It is safe to
+run again. The app uses port **5001** on macOS because the AirPlay Receiver
+already holds port 5000. To change the port, set `KARMVIKAS_PORT` in
+`backend/.env`.
+
+**Docker on macOS:** use `APP_PORT=5001 docker compose up --build`, and set
+`CORS_ORIGINS` / `FRONTEND_URL` in `.env` to `http://localhost:5001`.
+
 Database migrations run via Alembic:
 
 ```bash

@@ -1,5 +1,8 @@
 Flask==3.0.3
 Flask-SQLAlchemy==3.1.1
+# SQLAlchemy 2.1 switched the default postgresql:// driver to psycopg 3;
+# this project uses psycopg2-binary, so stay on 2.0.x.
+SQLAlchemy>=2.0,<2.1
 Flask-Migrate==4.0.7
 Flask-JWT-Extended==4.6.0
 Flask-Bcrypt==1.0.1
